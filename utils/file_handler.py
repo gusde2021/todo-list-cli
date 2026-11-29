@@ -1,5 +1,5 @@
-```python
 import json
+import os
 
 class FileHandler:
     def __init__(self, filename):
@@ -14,4 +14,3 @@ class FileHandler:
     def save_tasks(self, tasks):
         with open(self.filename, "w") as file:
             json.dump(tasks, file, indent=4)
-```
