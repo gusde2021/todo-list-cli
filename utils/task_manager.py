@@ -1,5 +1,3 @@
-```python
-import os
 from utils.file_handler import FileHandler
 
 class TaskManager:
@@ -9,7 +7,7 @@ class TaskManager:
 
     def add_task(self, description, deadline):
         task = {
-            "id": len(self.tasks) + 1,
+            "id": max((task["id"] for task in self.tasks), default=0) + 1,
             "description": description,
             "deadline": deadline,
             "completed": False
@@ -39,4 +37,3 @@ class TaskManager:
         self.tasks = [task for task in self.tasks if task["id"] != task_id]
         self.file_handler.save_tasks(self.tasks)
         print("Task deleted successfully!")
-```
